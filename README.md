@@ -9,9 +9,7 @@ A tiny, fast time tracker that makes it effortless to start, pause, and stop wor
 
 ## UI at a glance
 
-<img alt="Tracker view" src="public/screenshots/tracker.svg" width="920"/>
-
-<img alt="Dashboard view" src="public/screenshots/dashboard.svg" width="920"/>
+<img alt="Tracker view" src="image.png"/>
 
 ---
 
