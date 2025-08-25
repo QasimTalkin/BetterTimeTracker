@@ -15,13 +15,39 @@
     "react-dom": "^19.1.1",
     "react-scripts": "5.0.1",
     "typescript": "^4.9.5",
-    "web-vitals": "^2.1.4"
+    "web-vitals": "^2.1.4",
+
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.20",
+    "mysql2": "^3.11.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "dayjs": "^1.11.11",
+    "react-router-dom": "^6.26.2",
+    "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "ts-node-dev": "^2.0.0",
+    "tailwindcss": "^3.4.10",
+    "postcss": "^8.4.38",
+    "autoprefixer": "^10.4.20",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/cors": "^2.8.17"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "dev:server": "ts-node-dev --project backend/tsconfig.json --respawn backend/src/server.ts",
+    "build:server": "tsc -p backend/tsconfig.json",
+    "start:server": "node backend/dist/server.js",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down"
   },
   "eslintConfig": {
     "extends": [
