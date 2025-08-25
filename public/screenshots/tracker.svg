@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <style>
+      .title { font: 700 28px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; fill: #0f172a; }
+      .sub { font: 500 16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; fill: #334155; }
+      .small { font: 600 12px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; fill: #475569; text-transform: uppercase; letter-spacing: 1px; }
+      .muted { fill: #94a3b8; font: 12px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+    </style>
+  </defs>
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <rect x="20" y="20" width="1240" height="80" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="40" y="70" class="title">TimeTracker</text>
+  <rect x="20" y="120" width="820" height="280" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="40" y="155" class="small">Timers</text>
+  <rect x="40" y="170" width="220" height="110" rx="12" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="60" y="200" class="sub">Build</text>
+  <text x="60" y="230" class="muted">00:33:35</text>
+  <rect x="280" y="170" width="220" height="110" rx="12" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="300" y="200" class="sub">Fun</text>
+  <text x="300" y="230" class="muted">00:06:22</text>
+  <rect x="520" y="170" width="220" height="110" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="540" y="200" class="sub">Learn</text>
+  <text x="540" y="230" class="muted">00:23:57</text>
+  <rect x="40" y="295" width="220" height="90" rx="12" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="60" y="330" class="sub">Work</text>
+  <text x="60" y="355" class="muted">01:31:42 (Active)</text>
+
+  <rect x="20" y="420" width="1240" height="260" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="40" y="455" class="small">Now running</text>
+  <text x="40" y="485" class="sub">“prod live blocks, Team retro”</text>
+  <rect x="1020" y="445" width="200" height="40" rx="8" fill="#ef4444"/>
+  <text x="1085" y="471" fill="#fff" font-size="16" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial">Stop</text>
+
+  <rect x="860" y="120" width="400" height="280" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="880" y="155" class="small">Today's entries</text>
+  <rect x="880" y="170" width="360" height="210" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="900" y="200" class="muted">• Work 0.8h</text>
+  <text x="900" y="225" class="muted">• Learn 0.4h</text>
+  <text x="900" y="250" class="muted">• Build 0.3h</text>
+  <text x="900" y="275" class="muted">• Fun 0.1h</text>
+
+  <text x="20" y="705" class="muted">Illustrative UI mock — not an exact screenshot.</text>
+</svg>
