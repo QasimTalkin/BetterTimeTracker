@@ -1,46 +1,119 @@
-# Getting Started with Create React App
+# TimeTracker
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A tiny, fast time tracker that makes it effortless to start, pause, and stop work sessions by category (Work, Learn, Build, Fun or your own). It helps you focus on doing the work while it captures totals and trends automatically — boosting productivity and making time audits painless.
 
-## Available Scripts
+- One‑click start/pause/resume per category
+- Optional short description for each session
+- Daily/weekly/monthly summaries with a visual dashboard
+- Add your own categories at any time
 
-In the project directory, you can run:
+## UI at a glance
 
-### `npm start`
+<img alt="Tracker view" src="public/screenshots/tracker.svg" width="920"/>
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+<img alt="Dashboard view" src="public/screenshots/dashboard.svg" width="920"/>
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+---
 
-### `npm test`
+## Quick start
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Prerequisites:
+- Node.js 18+
+- Docker & Docker Compose
 
-### `npm run build`
+1) Start the database (MySQL on localhost:3307)
+- npm run db:up
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2) Install dependencies (at repo root)
+- npm install
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3) Run the backend server (http://localhost:4000)
+- npm run dev:server
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+4) Run the React app (http://localhost:3000)
+- npm start
 
-### `npm run eject`
+Tip: A demo user and sample logs are seeded automatically so you can explore the UI right away:
+- Username: qasim
+- Password: password
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Health check: GET http://localhost:4000/health
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## API Overview
+Base path: /api
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Auth
+- POST /api/auth/signup { username, email, password }
+- POST /api/auth/login { identifier, password } // identifier is username or email
 
-## Learn More
+Categories
+- GET /api/categories (auth required) => global + user-specific
+- POST /api/categories { name } (auth required) => creates user-specific category
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Timer
+- POST /api/timer/start { categoryId, description? } (auth required)
+- POST /api/timer/pause (auth required)
+- POST /api/timer/resume (auth required)
+- POST /api/timer/stop (auth required)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Logs & Summary
+- GET /api/logs?from=ISO&to=ISO&categoryId=number (auth required)
+- GET /api/summary?period=daily|weekly|monthly (auth required)
+
+Authorization: Send JWT in header: Authorization: Bearer <token>
+
+## Architecture
+- backend/src/application: use-case services (AuthService, CategoryService, TimeLogService)
+- backend/src/interfaces/entities: TypeORM entities (User, Category, TimeLog)
+- backend/src/interfaces/http: Express routes and middleware
+- backend/src/infrastructure: DataSource (TypeORM) and DB setup
+- backend/src/server.ts: app bootstrapping and seeding default categories (Work, Learn, Build, Fun)
+
+TypeORM is configured with synchronize=true for simplicity; it auto-creates tables on startup.
+
+## Frontend (CRA)
+Run the React app:
+- npm install
+- npm start (http://localhost:3000)
+
+UI features (Atomic Design):
+- Atoms: Button, Input, Card, Modal
+- Molecules: CategoryButton, AuthForm
+- Organisms: TimerPanel, Dashboard
+- Pages: AuthPage, TrackerPage
+
+Usage:
+- Sign up or log in
+- The home displays 4 default categories (Work, Learn, Build, Fun). Click a category to start a timer; clicking again pauses; clicking again resumes; press Stop to stop.
+- Add a short description before starting.
+- Add a category via the + Category button (modal input)
+- Dashboard shows daily/weekly/monthly totals per category
+
+Styling: TailwindCSS is configured (tailwind.config.js, postcss.config.js). You may customize via utility classes.
+
+## Docker
+- npm run db:up to start MySQL (3307 -> 3306 in container)
+- npm run db:down to stop it
+
+MySQL credentials (default):
+- Host: 127.0.0.1
+- Port: 3307
+- DB: timetracker
+- User: timetracker
+- Password: timetracker
+
+## Notes
+- Passwords are hashed with bcrypt, and JWT is used for authentication (7-day expiry).
+- Summary endpoint aggregates total seconds per category for the requested period.
+- Timer model supports start/pause/stop for a single active timer per user.
+
+## Demo seed
+On server startup, a demo user and sample logs are seeded for quick visualization:
+- User: qasim
+- Password: password
+- Dates: 2025-08-21, 2025-08-22, 2025-08-23
+- Categories: Work, Learn, Build, Fun with several short sessions per day
+
+If logs already exist for those dates, the seeder skips creating duplicates.
